@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Personalized Fitness Tracking and Insights</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/papaparse@5.4.1/papaparse.min.js"></script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="dashboard">
+    <header class="dashboard-header">
+      <h1>Personalized Fitness Tracking and Insights</h1>
+    </header>
+
+    <main class="dashboard-content">
+      <!-- Left Column: Charts -->
+      <div class="charts-column">
+        <div class="chart-card">
+          <h3>Gender Distribution</h3>
+          <div class="chart-container pie-container">
+            <canvas id="genderDistChart"></canvas>
+          </div>
+          <div class="chart-legend" id="genderDistLegend"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Average BMI by Gender</h3>
+          <div class="chart-container pie-container">
+            <canvas id="bmiChart"></canvas>
+          </div>
+          <div class="chart-legend" id="bmiLegend"></div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Calories Burned on Session Duration</h3>
+          <div class="chart-container line-container">
+            <canvas id="caloriesChart"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: KPIs and Filters -->
+      <div class="stats-column">
+        <!-- KPI Cards -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <span class="kpi-value" id="avgMaxBpm">--</span>
+            <span class="kpi-label">Average of Max_BPM</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="avgBpm">--</span>
+            <span class="kpi-label">Average of Avg_BPM</span>
+          </div>
+          <div class="kpi-card">
+            <span class="kpi-value" id="avgFatPct">--</span>
+            <span class="kpi-label">Average of Fat_Percentage</span>
+          </div>
+          <div class="kpi-card large">
+            <span class="kpi-value" id="avgCalories">--</span>
+            <span class="kpi-label">Average of Calories_Burned</span>
+          </div>
+          <div class="kpi-card large">
+            <span class="kpi-value" id="avgDuration">--</span>
+            <span class="kpi-label">Average of Session_Duration (hours)</span>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="filters-section">
+          <div class="filter-row">
+            <div class="filter-card">
+              <h4>Gender</h4>
+              <div class="checkbox-group">
+                <label><input type="checkbox" id="filterFemale" checked> Female</label>
+                <label><input type="checkbox" id="filterMale" checked> Male</label>
+              </div>
+            </div>
+
+            <div class="filter-card">
+              <h4>Workout_Frequency (days/week)</h4>
+              <div class="range-inputs">
+                <input type="number" id="freqMin" value="2" min="1" max="7">
+                <input type="number" id="freqMax" value="5" min="1" max="7">
+              </div>
+              <div class="range-slider dual">
+                <input type="range" id="freqMinSlider" min="2" max="5" value="2">
+                <input type="range" id="freqMaxSlider" min="2" max="5" value="5">
+              </div>
+            </div>
+          </div>
+
+          <div class="filter-row">
+            <div class="filter-card">
+              <h4>Workout_Type</h4>
+              <div class="checkbox-group">
+                <label><input type="checkbox" id="filterCardio" checked> Cardio</label>
+                <label><input type="checkbox" id="filterHIIT" checked> HIIT</label>
+                <label><input type="checkbox" id="filterStrength" checked> Strength</label>
+                <label><input type="checkbox" id="filterYoga" checked> Yoga</label>
+              </div>
+            </div>
+
+            <div class="filter-card">
+              <h4>Age</h4>
+              <div class="range-inputs">
+                <input type="number" id="ageMin" value="18" min="0" max="100">
+                <input type="number" id="ageMax" value="59" min="0" max="100">
+              </div>
+              <div class="range-slider dual">
+                <input type="range" id="ageMinSlider" min="18" max="80" value="18">
+                <input type="range" id="ageMaxSlider" min="18" max="80" value="59">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
